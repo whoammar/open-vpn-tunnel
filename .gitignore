@@ -1,29 +1,28 @@
-# Ignore everything
-*
+# Ignore Terraform working directory
+.terraform/
 
-# Allow gitignore itself
-!.gitignore
+# Ignore Terraform state files (VERY IMPORTANT)
+*.tfstate
+*.tfstate.*
+terraform.tfstate
+terraform.tfstate.backup
 
-# Allow the open-vpn project folder
-!open-vpn-tunnel/
+# Ignore crash logs
+crash.log
 
-# Allow all files inside it
-!open-vpn-tunnel/**
+# Ignore sensitive variable files
+*.tfvars
+*.tfvars.json
 
-# But still ignore Terraform junk inside it
-open-vpn-tunnel/.terraform/
-open-vpn-tunnel/.terraform.lock.hcl
-open-vpn-tunnel/terraform.tfstate
-open-vpn-tunnel/terraform.tfstate.backup
-open-vpn-tunnel/*.tfstate
-open-vpn-tunnel/*.tfstate.*
-open-vpn-tunnel/*.log
-open-vpn-tunnel/crash.log
-open-vpn-tunnel/override.tf
-open-vpn-tunnel/override.tf.json
-open-vpn-tunnel/*_override.tf
-open-vpn-tunnel/*_override.tf.json
+# Ignore override files
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
 
-# Ignore sensitive variables
-open-vpn-tunnel/*.tfvars
-open-vpn-tunnel/*.tfvars.json
+# Ignore CLI config files
+.terraformrc
+terraform.rc
+
+# Ignore logs
+*.log
